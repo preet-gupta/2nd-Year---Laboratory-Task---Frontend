@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Task 6</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        h2 {
+            color: #2874a6;
+            margin-top: 25px;
+        }
+
+        .output {
+            background: #eef3f8;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Functions and Array Methods</h1>
+
+    <h2>1. JavaScript Function</h2>
+    <div class="output" id="functionOutput"></div>
+
+    <h2>2. Closure</h2>
+    <div class="output" id="closureOutput"></div>
+
+    <h2>3. IIFE</h2>
+    <div class="output" id="iifeOutput"></div>
+
+    <h2>4. Map Method</h2>
+    <div class="output" id="mapOutput"></div>
+
+    <h2>5. Filter Method</h2>
+    <div class="output" id="filterOutput"></div>
+
+    <h2>6. Reduce Method</h2>
+    <div class="output" id="reduceOutput"></div>
+
+    <h2>7. ForEach Method</h2>
+    <div class="output" id="forEachOutput"></div>
+
+</div>
+
+<script>
+
+// 1. JavaScript Function
+
+function calculateSquare(num) {
+    return num * num;
+}
+
+let square = calculateSquare(5);
+
+document.getElementById("functionOutput").innerHTML =
+    "Square of 5 = " + square;
+
+
+// 2. Closure
+
+function counter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+let increment = counter();
+
+let result1 = increment();
+let result2 = increment();
+let result3 = increment();
+
+document.getElementById("closureOutput").innerHTML =
+    "Counter values: " + result1 + ", " + result2 + ", " + result3;
+
+
+// 3. IIFE (Immediately Invoked Function Expression)
+
+let message = (function() {
+    return "IIFE executed immediately!";
+})();
+
+document.getElementById("iifeOutput").innerHTML = message;
+
+
+// Array of student marks
+
+let marks = [45, 80, 65, 90, 35, 75];
+
+
+// 4. Map Method
+
+let updatedMarks = marks.map(function(mark) {
+    return mark + 5;
+});
+
+document.getElementById("mapOutput").innerHTML =
+    "Original Marks: " + marks.join(", ") +
+    "<br>Updated Marks: " + updatedMarks.join(", ");
+
+
+// 5. Filter Method
+
+let passedStudents = marks.filter(function(mark) {
+    return mark >= 50;
+});
+
+document.getElementById("filterOutput").innerHTML =
+    "Passing Marks: " + passedStudents.join(", ");
+
+
+// 6. Reduce Method
+
+let totalMarks = marks.reduce(function(total, mark) {
+    return total + mark;
+}, 0);
+
+document.getElementById("reduceOutput").innerHTML =
+    "Total Marks: " + totalMarks;
+
+
+// 7. ForEach Method
+
+let output = "";
+
+marks.forEach(function(mark, index) {
+    output += "Student " + (index + 1) + ": " + mark + "<br>";
+});
+
+document.getElementById("forEachOutput").innerHTML = output;
+
+</script>
+
+</body>
+</html>
